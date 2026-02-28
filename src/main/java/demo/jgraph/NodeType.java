@@ -1,4 +1,4 @@
-package org.springframework.boot.jgraphtdemo;
+package demo.jgraph;
 
 /**
  * Node type enumeration

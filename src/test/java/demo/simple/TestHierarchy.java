@@ -1,4 +1,4 @@
-package org.springframework.boot.jgraphtdemo;
+package demo.simple;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -12,7 +12,7 @@ public class TestHierarchy {
         
         // 手动添加package节点
         System.out.println("添加包节点: com.example.model");
-        ASTNode modelPackage = treeBuilder.addPackageNodeManually("com.example.model", 
+        ASTNode modelPackage = treeBuilder.addPackageNodeManually("com.example.model",
             "uuid-model", "{type: 'package', name: 'model'}");
         
         System.out.println("添加包节点: com.example.service");

@@ -1,4 +1,4 @@
-package org.springframework.boot.jgraphtdemo;
+package demo.simple;
 
 /**
  * 默认手动命名规则实现

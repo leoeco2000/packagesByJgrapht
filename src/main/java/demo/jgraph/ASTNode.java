@@ -1,4 +1,4 @@
-package org.springframework.boot.jgraphtdemo;
+package demo.jgraph;
 
 import java.util.ArrayList;
 import java.util.HashMap;

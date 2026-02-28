@@ -1,4 +1,4 @@
-package org.springframework.boot.jgraphtdemo;
+package demo.simple;
 
 import java.util.ArrayList;
 import java.util.Arrays;

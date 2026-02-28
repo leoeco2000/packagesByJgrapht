@@ -1,4 +1,4 @@
-package org.springframework.boot.jgraphtdemo;
+package demo.simple;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

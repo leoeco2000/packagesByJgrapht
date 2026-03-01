@@ -98,7 +98,7 @@ public class JGraphTTreeBuilder {
     public ASTNode addPackageNodeManually(String packageName, String uuid, Object rawData) {
         ASTNode packageNode = findOrCreatePackageNode(packageName);
         packageNode.setRawData(rawData);
-        packageNode.getMetadata().put("originalUuid", uuid);
+        packageNode.getMetadata().put(ORIGINAL_UUID, uuid);
         return packageNode;
     }
     
@@ -115,8 +115,8 @@ public class JGraphTTreeBuilder {
         classNode.setRawData(record.getRawData());
 
         // Save original information to metadata
-        classNode.getMetadata().put("originalParentId", record.getParentId());
-        classNode.getMetadata().put("originalName", record.getOriginalName());
+        classNode.getMetadata().put(ORIGINAL_PARENT_ID, record.getParentId());
+        classNode.getMetadata().put(ORIGINAL_NAME, record.getOriginalName());
 
         // Auto create or find package node (relative to root)
         ASTNode packageNode = findOrCreatePackageNode(packageName);
@@ -244,33 +244,23 @@ public class JGraphTTreeBuilder {
      * Print node hierarchy with backtracking (using JGraphT)
      */
     public void printNodeHierarchy(ASTNode node, int parentLevels) {
-        List<ASTNode> parents = getParentChain(node.getId());
-        
-        // Determine target parent node
-        ASTNode targetParent;
+        ASTNode targetParent = findTargetParent(node, parentLevels);
+
+        // Print backtrack path
+        printBacktrackPath(node, targetParent);
+        System.out.println();
+
+        // Display different titles based on backtrack level
         if (parentLevels <= 0) {
-            targetParent = node;
             System.out.println("=== All children of " + node.getName() + " ===");
-        } else if (parentLevels >= parents.size()) {
-            targetParent = parents.get(parents.size() - 1);
+        } else if (parentLevels >= getParentChain(node.getId()).size()) {
             System.out.println("=== All children of root node " + targetParent.getName() + " ===");
         } else {
-            int targetIndex = parents.size() - parentLevels - 1;
-            targetParent = parents.get(targetIndex);
             System.out.println("=== All children of " + targetParent.getName() + " (backtrack " + parentLevels + " levels) ===");
         }
-        
-        // Print backtrack path
-        System.out.print("Backtrack path: ");
-        for (int i = parents.size() - 1; i >= 0; i--) {
-            System.out.print(parents.get(i).getName());
-            if (i > 0) {
-                System.out.print(" ← ");
-            }
-        }
-        System.out.println();
-        
+
         // Print all children using JGraphT
+        System.out.println("目标父节点的所有子节点:");
         printAllChildren(targetParent, 0);
     }
     
@@ -278,6 +268,7 @@ public class JGraphTTreeBuilder {
      * Print all children of a node (maintaining package hierarchy)
      */
     public void printAllChildren(ASTNode node, int depth) {
+
         String indent = generateIndent(depth);
         
         // Get all outgoing edges (children)
@@ -388,7 +379,7 @@ public class JGraphTTreeBuilder {
     public ASTNode findNodeByParentId(String parentId) {
         return nodeMap.values().stream()
                 .filter(node -> {
-                    Object originalParentId = node.getMetadata().get("originalParentId");
+                    Object originalParentId = node.getMetadata().get(ORIGINAL_PARENT_ID);
                     return originalParentId != null && originalParentId.equals(parentId);
                 })
                 .findFirst()
@@ -423,17 +414,16 @@ public class JGraphTTreeBuilder {
      * @return the target parent node
      */
     public ASTNode findTargetParent(ASTNode node, int parentLevels) {
+        System.out.println("查找目标父节点（向上回溯{" + parentLevels + "}级）:");
+
         List<ASTNode> parents = getParentChain(node.getId());
         
         if (parentLevels <= 0) {
             return node; // Return current node
-        } else if (parentLevels >= parents.size()) {
-            return parents.get(parents.size() - 1); // Return root node
+        } else if (parentLevels >= parents.size()-1) {
+            return parents.get(parents.size()-1); // Return root node
         } else {
-            int targetIndex = parents.size() - parentLevels - 1;
-            if (targetIndex < 0) targetIndex = 0;
-            else if (targetIndex >= parents.size()) targetIndex = parents.size() - 1;
-            return parents.get(targetIndex);
+            return parents.get(parentLevels);
         }
     }
 
@@ -445,32 +435,15 @@ public class JGraphTTreeBuilder {
     public void printBacktrackPath(ASTNode node, ASTNode targetParent) {
         List<ASTNode> parents = getParentChain(node.getId());
         
-        // Find the target parent in the chain
-        int targetIndex = -1;
-        for (int i = 0; i < parents.size(); i++) {
-            if (parents.get(i).equals(targetParent)) {
-                targetIndex = i;
-                break;
-            }
-        }
-        
-        if (targetIndex == -1) {
-            System.out.println("Target parent not found in the parent chain of " + node.getName());
-            return;
-        }
-        
         // Print the backtrack path
         System.out.print("回溯路径: ");
-        for (int i = parents.size() - 1; i >= targetIndex; i--) {
+        for (int i = 0; i < parents.size(); i++) {
             System.out.print(parents.get(i).getName());
-            if (i > targetIndex) {
-                System.out.print(" ← ");
+            if (parents.get(i).equals(targetParent)) {
+                break;
             }
+            System.out.print(" ← ");
         }
         System.out.println();
-        
-        // Print all children of the target parent
-        System.out.println("=== All children of " + targetParent.getName() + " ===");
-        printAllChildren(targetParent, 0);
     }
 }

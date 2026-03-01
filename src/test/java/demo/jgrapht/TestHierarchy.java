@@ -52,6 +52,9 @@ public class TestHierarchy {
             
             // 测试不同层级的父节点子节点（使用原有的printNodeHierarchy方法）
             System.out.println("\n1. 当前节点的所有子节点:");
+            treeBuilder.printNodeHierarchy(userNode, -1);
+
+            System.out.println("\n1. 当前节点的所有子节点:");
             treeBuilder.printNodeHierarchy(userNode, 0);
             
             System.out.println("\n2. 直接父节点的所有子节点（从当前节点向上1级）:");
@@ -62,21 +65,24 @@ public class TestHierarchy {
             
             System.out.println("\n4. 曾祖父节点的所有子节点（从当前节点向上3级）:");
             treeBuilder.printNodeHierarchy(userNode, 3);
-            
+
+            System.out.println("\n5. 曾祖父节点的所有子节点（从当前节点向上4级）:");
+            treeBuilder.printNodeHierarchy(userNode, 4);
+
+            System.out.println("\n6. 曾祖父节点的所有子节点（从当前节点向上5级）:");
+            treeBuilder.printNodeHierarchy(userNode, 5);
+
             // 测试分离后的方法
             System.out.println("\n=== 测试分离后的查找和打印方法 ===");
             
             // 使用分离的方法查找目标父节点
-            System.out.println("\n5. 查找目标父节点（向上回溯2级）:");
-            ASTNode targetParent = treeBuilder.findTargetParent(userNode, 2);
+            ASTNode targetParent = treeBuilder.findTargetParent(userNode, 1);
             System.out.println("找到的目标父节点: " + targetParent.getName());
             
             // 使用分离的方法打印回溯路径
-            System.out.println("\n6. 打印回溯路径:");
             treeBuilder.printBacktrackPath(userNode, targetParent);
             
             // 打印目标父节点的所有子节点
-            System.out.println("\n7. 目标父节点的所有子节点:");
             treeBuilder.printAllChildren(targetParent, 0);
         } else {
             System.out.println("未找到节点");

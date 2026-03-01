@@ -53,6 +53,16 @@
       <version>1.5.2</version> <!-- 兼容Java 8的版本 -->
     </dependency>
     <!-- 如需更多模块，比如IO功能，请参照JGraphT官方文档相应添加 -->
+    <dependency>
+      <groupId>org.jgrapht</groupId>
+      <artifactId>jgrapht-ext</artifactId>
+      <version>1.5.2</version>
+    </dependency>
+    <dependency>
+      <groupId>com.github.vlsi.mxgraph</groupId>
+      <artifactId>jgraphx</artifactId>
+      <version>4.2.2</version>
+    </dependency>
   </dependencies>
 
   <build>
@@ -66,6 +76,7 @@
             <path>
               <groupId>org.projectlombok</groupId>
               <artifactId>lombok</artifactId>
+              <version>1.18.32</version>
             </path>
           </annotationProcessorPaths>
         </configuration>

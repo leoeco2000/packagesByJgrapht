@@ -1,5 +1,6 @@
 package demo.jgrapht;
 
+import demo.jgraphX.JGraphTToJGraphXUtil;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -7,8 +8,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import org.jgrapht.Graph;
+import org.jgrapht.ListenableGraph;
 import org.jgrapht.graph.DefaultDirectedGraph;
 import org.jgrapht.graph.DefaultEdge;
+import org.jgrapht.graph.DefaultListenableGraph;
 
 /**
  * JGraphT-based tree builder - Complete implementation using JGraphT
@@ -30,9 +33,20 @@ public class JGraphTTreeBuilder {
     private final Map<String, ASTNode> nodeMap;
     private final PackageNamingRule namingRule;
     private ASTNode rootNode;
-    
+
     public JGraphTTreeBuilder(PackageNamingRule namingRule) {
-        this.graph = new DefaultDirectedGraph<>(DefaultEdge.class);
+        this(namingRule, false);
+    }
+
+    public JGraphTTreeBuilder(PackageNamingRule namingRule, Boolean isVisilized) {
+//        this.graph = new DefaultDirectedGraph<>(DefaultEdge.class);
+        this.graph = new DefaultListenableGraph<>(
+                new DefaultDirectedGraph<>(DefaultEdge.class)
+            );
+//        ListenableGraph<String, DefaultEdge> graph =
+//            new DefaultListenableGraph<>(
+//                new DefaultDirectedGraph<>(DefaultEdge.class)
+//            );
         this.nodeMap = new HashMap<>();
         this.namingRule = namingRule;
         
@@ -40,9 +54,15 @@ public class JGraphTTreeBuilder {
         this.rootNode = new ASTNode(ROOT_ID, ROOT_NAME, NodeType.ROOT_PACKAGE);
         this.rootNode.setFullPath("");
         this.nodeMap.put(rootNode.getId(), rootNode);
+
+        if (isVisilized) {
+            JGraphTToJGraphXUtil.visilizationAdapter(
+                (ListenableGraph<ASTNode, DefaultEdge>) this.graph);
+        }
+
         this.graph.addVertex(rootNode);
     }
-    
+
     /**
      * Database record inner class
      */

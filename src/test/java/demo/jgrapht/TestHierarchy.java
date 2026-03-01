@@ -5,11 +5,12 @@ import java.util.List;
 
 public class TestHierarchy {
     public static void main(String[] args) {
+
         System.out.println("===== 测试从根节点向下展示的层级功能 =====\n");
         
         // 创建树构建器
-        JGraphTTreeBuilder treeBuilder = new JGraphTTreeBuilder(new DefaultPackageNamingRule());
-        
+        JGraphTTreeBuilder treeBuilder = new JGraphTTreeBuilder(new DefaultPackageNamingRule(), true);
+
         // 手动添加package节点
         System.out.println("添加包节点: com.example.model");
         demo.jgrapht.ASTNode modelPackage = treeBuilder.addPackageNodeManually("com.example.model",
@@ -80,5 +81,6 @@ public class TestHierarchy {
         } else {
             System.out.println("未找到节点");
         }
+
     }
 }

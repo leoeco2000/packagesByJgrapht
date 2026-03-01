@@ -1,4 +1,4 @@
-package demo.jgraph;
+package demo.jgraphAdapter;
 
 import java.util.Iterator;
 import java.util.List;

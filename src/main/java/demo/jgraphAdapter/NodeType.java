@@ -1,4 +1,4 @@
-package demo.jgraph;
+package demo.jgraphAdapter;
 
 /**
  * Node type enumeration

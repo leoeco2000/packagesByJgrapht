@@ -1,4 +1,4 @@
-package demo.jgraph;
+package demo.jgraphAdapter;
 
 /**
  * 默认手动命名规则实现
